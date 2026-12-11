@@ -1,9 +1,21 @@
 const projects = [
   {
     num: '01',
+    name: 'Relay',
+    tag: 'API Testing Workstation',
+    reverse: false,
+    desc: 'A Postman-style API workstation with environment-aware variables, nested collections, and a response inspector showing status, latency and a JSON tree. A fault-injection mock server returns ordered rule-based responses, and a live webhook view streams incoming requests over Server-Sent Events.',
+    tools: ['Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'SSE'],
+    href: 'https://frontend-nishant-sahu1.vercel.app',
+    repo: 'https://github.com/nishantsahu258-afk/relay-api-studio',
+    img: '/relay_preview.png',
+    alt: 'Relay API workstation interface preview',
+  },
+  {
+    num: '02',
     name: 'Aura AI',
     tag: 'AI Chat Application',
-    reverse: false,
+    reverse: true,
     desc: 'A Gemini-powered conversational app with a custom personality and a chat experience designed for real use. The project explores the connection between a React client and a Node.js/Express API, including streamed responses.',
     tools: ['React', 'Node.js', 'Express.js', 'Gemini API', 'SSE'],
     href: 'https://aura-ai-lemon-zeta.vercel.app/',
@@ -12,7 +24,7 @@ const projects = [
     alt: 'Aura AI chat application preview',
   },
   {
-    num: '02',
+    num: '03',
     name: 'ELUME',
     tag: 'E-commerce Experience',
     reverse: false,

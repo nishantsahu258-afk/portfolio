@@ -1,5 +1,5 @@
 const stats = [
-  { icon: '</>', label: 'Projects Built', target: 2, prefix: '' },
+  { icon: '</>', label: 'Projects Built', target: 3, prefix: '' },
   { icon: '⚡', label: 'Technologies Learned', target: 13, prefix: '+' },
   { icon: '🎖', label: 'Oracle Certification', target: 1, prefix: '' },
   { icon: '📅', label: 'Frontend Journey', target: null, prefix: '' },
@@ -49,9 +49,33 @@ const timeline = [
   },
 
   {
+    year: 'December 2026',
+    title: 'Full-Stack Systems',
+    subtitle: 'Relay — API Mocking & Webhook Studio',
+    desc: 'Shipped a production-style API workstation with:',
+    bullets: [
+      'Next.js 16 + TypeScript App',
+      'JWT Auth & Owner-Scoped Workspaces',
+      'SSE Webhook Inspector',
+      'Fault-Injection Mock Server',
+      'SSRF-Guarded Request Proxy',
+      'Supertest API Test Suite'
+    ],
+    icon: '🛰️',
+    isMajor: true
+  },
+
+  {
     year: 'Next Chapter',
-    title: 'Next.js & Full-Stack Development',
-    subtitle: 'Taking the next step from React into Next.js, modern backend integration, and production-grade web application development.',
+    title: 'Production Engineering',
+    subtitle: 'Going deeper into systems, not just screens.',
+    desc: 'The next step from full-stack apps into:',
+    bullets: [
+      'System Design & Scalability',
+      'SQL & Relational Data Modeling',
+      'Docker & Containerized Deploys',
+      'CI/CD with GitHub Actions'
+    ],
     icon: '🚀',
     isGoal: true
   }
