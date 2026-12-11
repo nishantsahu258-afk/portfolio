@@ -1,6 +1,6 @@
 # Nishant Sahu — Personal Portfolio
 
-**[Live demo](https://portfolio-nishant-sahu1.vercel.app)** &nbsp;·&nbsp; **[Portfolio](https://portfolio-nishant-sahu1.vercel.app)**
+**[Live site](https://portfolio-nishant-sahu1.vercel.app)**
 
 A modern, interactive personal portfolio built with React, Vite, Tailwind CSS, and GSAP to showcase my frontend development journey, selected projects, technical skills, and continuous learning.
 
