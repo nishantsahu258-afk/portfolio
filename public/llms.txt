@@ -1,18 +1,22 @@
-# Nishant Sahu - Frontend Developer
+# Nishant Sahu — Full Stack Developer
 
-> Nishant Sahu is a passionate Frontend Developer focused on React, modern web technologies, and building products that solve real problems.
+> Nishant Sahu is a BCA student and full-stack developer building production-style web applications with React, Next.js, Node.js, Express, MongoDB and TypeScript.
 
 ## Summary
-- **Role**: Frontend Developer
-- **Tech Stack**: HTML, CSS, JavaScript, React, Tailwind CSS, GSAP, React Router, Vite.
-- **Background**: Bachelor of Computer Applications student from Durg, IN. 
-- **Certifications**: Oracle Agentic AI Foundations Associate (August 2026).
+- **Role**: Full Stack Developer
+- **Location**: Durg, Chhattisgarh, India
+- **Tech Stack**: JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB, Mongoose, Tailwind CSS, JWT, Server-Sent Events, Git.
+- **Background**: BCA student at Shri Shankaracharya Professional University, Bhilai (expected graduation 2028).
+- **Certifications**: Oracle Agentic AI Foundations Associate (August 2026, scored 90%).
+- **Availability**: Open to SDE / full-stack internships.
 
 ## Projects
-- **Elume**: A responsive e-commerce web application with product listings, cart, and local storage integration.
-- **Aura AI**: A Gemini-powered AI chatbot with custom prompt engineering and sarcastic personality.
+- **Relay**: A Postman-style API workstation with environment-aware variables, nested collections, a fault-injection mock server and a live SSE webhook inspector. Live at https://frontend-nishant-sahu1.vercel.app
+- **Aura AI**: A Gemini-powered AI chat application with streamed responses, multi-model fallback and per-user rate limits. Live at https://aura-ai-lemon-zeta.vercel.app/
+- **ELUME**: An e-commerce storefront backed by a JWT + HttpOnly-cookie auth API, CSRF protection and 29 integration tests. Live at https://elume-nine.vercel.app/
 
 ## Contact Links
+- **Portfolio**: https://portfolio-nishant-sahu1.vercel.app
 - **GitHub**: https://github.com/nishantsahu258-afk
 - **LinkedIn**: https://www.linkedin.com/in/nishant-sahu-9183693b5
-- **Email**: nisansahu258@gmail.com
+- **Email**: nishantsahu258@gmail.com
