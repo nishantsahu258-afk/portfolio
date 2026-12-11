@@ -33,44 +33,66 @@ export default function Hero({ gsapReady }) {
 
     const blocks = titleContainerRef.current.children;
     Array.from(blocks).forEach((block) => {
-      gsap.set(block.children, { opacity: 0, y: 50, filter: 'blur(12px)' });
+      gsap.set(block.children, { opacity: 0, y: 50 });
     });
-    gsap.set(blocks[0].children, { opacity: 1, y: 0, filter: 'blur(0px)' });
+    gsap.set(blocks[0].children, { opacity: 1, y: 0 });
 
     let currentIndex = 0;
+    let paused = false;
     const playNext = () => {
-      if (!titleContainerRef.current) return;
+      if (!titleContainerRef.current || paused) return;
       const currentLines = blocks[currentIndex].children;
       currentIndex = (currentIndex + 1) % blocks.length;
       const nextLines = blocks[currentIndex].children;
 
+      // Outgoing: transform + opacity only. Filter blur on ~200px type
+      // forced a full re-raster of the text on every frame.
       gsap.to(currentLines, {
         opacity: 0,
         y: -50,
-        filter: 'blur(12px)',
-        duration: 1.2,
+        duration: 1.1,
         ease: 'power3.inOut',
-        stagger: 0.1,
+        stagger: 0.08,
       });
+      // Incoming keeps a small blur for the reveal, but only 6px and only
+      // on the entering block.
       gsap.fromTo(
         nextLines,
-        { opacity: 0, y: 50, filter: 'blur(12px)' },
+        { opacity: 0, y: 50, filter: 'blur(6px)' },
         {
           opacity: 1,
           y: 0,
           filter: 'blur(0px)',
-          duration: 1.2,
+          duration: 1.1,
           ease: 'power3.inOut',
-          stagger: 0.1,
-          delay: 0.6,
+          stagger: 0.08,
+          delay: 0.5,
+          onComplete: () => gsap.set(nextLines, { filter: 'none' }),
         },
       );
       animRef.current = gsap.delayedCall(4, playNext);
     };
 
     animRef.current = gsap.delayedCall(2.5, playNext);
+
+    // Don't animate (or keep large blurred layers alive) once the hero
+    // has scrolled away.
+    let io;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(([entry]) => {
+        paused = !entry.isIntersecting;
+        if (paused) {
+          animRef.current?.pause();
+        } else if (animRef.current) {
+          animRef.current.restart(true);
+        }
+      });
+      io.observe(titleContainerRef.current.closest('#hero') || titleContainerRef.current);
+    }
+
     return () => {
       if (animRef.current) animRef.current.kill();
+      if (io) io.disconnect();
       Array.from(blocks).forEach((block) => gsap.killTweensOf(block.children));
     };
   }, [gsapReady]);

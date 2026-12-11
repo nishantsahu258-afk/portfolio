@@ -1,4 +1,4 @@
-const stats = [
+﻿const stats = [
   { icon: '</>', label: 'Projects Built', target: 3, prefix: '' },
   { icon: '⚡', label: 'Technologies Used', target: 20, prefix: '+' },
   { icon: '🎖', label: 'Oracle Certification', target: 1, prefix: '' },
@@ -127,13 +127,13 @@ export default function Background() {
       <div className="relative max-w-[900px] mx-auto mb-32 z-10">
         {/* The line */}
         <div className="absolute left-[30px] md:left-1/2 top-0 bottom-0 w-[2px] bg-white/5 -translate-x-1/2">
-          <div className="timeline-progress w-full h-0 bg-teal shadow-[0_0_12px_rgba(55,214,196,0.6)]"></div>
+          <div className="timeline-progress w-full h-full origin-top scale-y-0 bg-teal shadow-[0_0_12px_rgba(55,214,196,0.6)]"></div>
         </div>
 
         {timeline.map((item, i) => {
           const isEven = i % 2 === 0;
           return (
-            <div key={i} className={`timeline-item relative flex flex-col md:flex-row items-start md:items-center justify-between mb-16 md:mb-24 ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} opacity-0 translate-y-10 blur-[4px]`}>
+            <div key={i} className={`timeline-item relative flex flex-col md:flex-row items-start md:items-center justify-between mb-16 md:mb-24 ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} opacity-0 translate-y-10`}>
               
               {/* Center Node */}
               <div className="timeline-node absolute left-[30px] md:left-1/2 w-[34px] h-[34px] -translate-x-1/2 rounded-full bg-[#0e1114] border border-white/10 flex items-center justify-center z-10 transition-colors duration-500">
@@ -151,9 +151,6 @@ export default function Background() {
                   
                   {item.isMajor && (
                     <div className="absolute inset-0 bg-gradient-to-tr from-teal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-                  )}
-                  {item.isMajor && (
-                    <div className="shine-sweep absolute top-0 -left-[100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 opacity-0 pointer-events-none"></div>
                   )}
                   {item.isAi && (
                     <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-purple-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
@@ -204,7 +201,7 @@ export default function Background() {
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1000px] mx-auto">
         
         {/* Education */}
-        <div className="edu-card opacity-0 translate-y-10 blur-[4px] relative bg-[#0e1114] border border-white/5 rounded-[24px] p-8 hover:border-teal/30 transition-all duration-500 flex flex-col h-full group hover:-translate-y-1">
+        <div className="edu-card opacity-0 translate-y-10 relative bg-[#0e1114] border border-white/5 rounded-[24px] p-8 hover:border-teal/30 transition-[border-color,box-shadow] duration-500 flex flex-col h-full group">
           <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.1em] text-teal mb-8 uppercase">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 14l9-5-9-5-9 5 9 5z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>
             Education
@@ -227,9 +224,8 @@ export default function Background() {
         </div>
 
         {/* Certification */}
-        <div className="cert-card opacity-0 translate-y-10 blur-[4px] relative bg-[#0e1114] border border-teal/20 rounded-[24px] p-8 hover:border-teal/50 hover:shadow-[0_0_40px_rgba(55,214,196,0.15)] transition-all duration-500 flex flex-col h-full group hover:-translate-y-1 overflow-hidden">
+        <div className="cert-card opacity-0 translate-y-10 relative bg-[#0e1114] border border-teal/20 rounded-[24px] p-8 hover:border-teal/50 hover:shadow-[0_0_40px_rgba(55,214,196,0.15)] transition-[border-color,box-shadow] duration-500 flex flex-col h-full group overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-teal/5 rounded-bl-full blur-[20px] pointer-events-none group-hover:bg-teal/15 transition-colors duration-500"></div>
-          <div className="shine-sweep absolute top-0 -left-[100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 opacity-0 pointer-events-none"></div>
 
           <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.1em] text-teal mb-8 uppercase">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
@@ -245,7 +241,7 @@ export default function Background() {
             data-cursor-text="View PDF"
           >
             <div className="w-[84px] h-[60px] bg-white rounded-[8px] flex items-center justify-center shrink-0 border border-white/20 shadow-lg group-hover/link:border-teal/50 transition-colors duration-300 overflow-hidden">
-              <img src="/oracle_cert_thumb.png" alt="Oracle Certificate Thumbnail" className="w-full h-full object-cover" />
+              <img src="/oracle_cert_thumb.webp" alt="Oracle Certificate Thumbnail" className="w-full h-full object-cover" loading="lazy" width="540" height="557" />
             </div>
             <div className="pt-0.5">
               <h3 className="font-display text-[22px] font-[500] text-paper mb-1 leading-[1.2] group-hover/link:text-teal transition-colors duration-300">Agentic AI Foundations Associate</h3>

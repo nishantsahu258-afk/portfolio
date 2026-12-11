@@ -1,4 +1,4 @@
-const projects = [
+﻿const projects = [
   {
     num: '01',
     name: 'Relay',
@@ -8,8 +8,10 @@ const projects = [
     tools: ['Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'SSE'],
     href: 'https://frontend-nishant-sahu1.vercel.app',
     repo: 'https://github.com/nishantsahu258-afk/relay-api-studio',
-    img: '/relay_preview.png',
+    img: '/relay_preview.webp',
     alt: 'Relay API workstation interface preview',
+    w: 1024,
+    h: 481,
   },
   {
     num: '02',
@@ -20,8 +22,10 @@ const projects = [
     tools: ['React', 'Node.js', 'Express.js', 'Gemini API', 'SSE'],
     href: 'https://aura-ai-lemon-zeta.vercel.app/',
     repo: 'https://github.com/nishantsahu258-afk/Aura-AI',
-    img: '/aura_ai_preview.png',
+    img: '/aura_ai_preview.webp',
     alt: 'Aura AI chat application preview',
+    w: 1024,
+    h: 481,
   },
   {
     num: '03',
@@ -32,8 +36,10 @@ const projects = [
     tools: ['React', 'Context API', 'Local Storage', 'Tailwind CSS'],
     href: 'https://elume-nine.vercel.app/',
     repo: 'https://github.com/nishantsahu258-afk/ELUME',
-    img: '/elume_preview.png',
+    img: '/elume_preview.webp',
     alt: 'ELUME e-commerce interface preview',
+    w: 1024,
+    h: 492,
   },
 ];
 
@@ -66,7 +72,7 @@ export default function Work() {
                 {project.visual ? (
                   <DashboardPreview />
                 ) : (
-                  <img src={project.img} alt={project.alt} loading="lazy" className="work-img w-full h-auto transition-[transform,filter] duration-1000 origin-center" style={{ filter: 'grayscale(.2) brightness(.9)' }} />
+                  <img src={project.img} alt={project.alt} loading="lazy" decoding="async" width={project.w} height={project.h} className="work-img w-full h-auto transition-[transform,filter] duration-1000 origin-center" />
                 )}
               </div>
             </a>

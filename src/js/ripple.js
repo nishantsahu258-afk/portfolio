@@ -113,7 +113,6 @@ export function initRippleCanvas(canvas) {
   let dropCursor  = 0;
   const startTime = performance.now();
   let lastAutoDrop = 0;
-  let rafId;
 
   function addDrop(nx, ny) {
     drops[dropCursor * 2]     = nx;
@@ -123,7 +122,9 @@ export function initRippleCanvas(canvas) {
   }
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap DPR: this is a soft gradient, 1x looks the same and costs
+    // a quarter of the fragment work of 2x.
+    const dpr = Math.min(window.devicePixelRatio || 1, 1);
     canvas.width  = canvas.clientWidth  * dpr;
     canvas.height = canvas.clientHeight * dpr;
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -164,12 +165,28 @@ export function initRippleCanvas(canvas) {
     gl.uniform2fv(uDrops, drops);
     gl.uniform1fv(uDropTimes, dropTimes);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
-    rafId = requestAnimationFrame(render);
   }
 
-  if (!prefersReduced) {
-    rafId = requestAnimationFrame(render);
-  } else {
+  let rafId;
+  let running = false;
+
+  function loop() {
+    render();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (running || prefersReduced) return;
+    running = true;
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function stop() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+  }
+
+  function drawOnce() {
     gl.uniform1f(uTime, 0.4);
     gl.uniform2f(uResolution, canvas.width, canvas.height);
     gl.uniform2fv(uDrops, drops);
@@ -177,8 +194,28 @@ export function initRippleCanvas(canvas) {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
+  // Only burn GPU while the hero is actually on screen.
+  let io;
+  const onVisibility = () => (document.hidden ? stop() : start());
+
+  if (!prefersReduced) {
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        ([entry]) => (entry.isIntersecting ? start() : stop()),
+        { threshold: 0 },
+      );
+      io.observe(canvas);
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+    start();
+  } else {
+    drawOnce();
+  }
+
   return () => {
-    cancelAnimationFrame(rafId);
+    stop();
+    if (io) io.disconnect();
+    document.removeEventListener('visibilitychange', onVisibility);
     window.removeEventListener('resize', resize);
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerdown', onDown);

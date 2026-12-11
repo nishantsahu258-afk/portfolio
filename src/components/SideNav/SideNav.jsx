@@ -13,7 +13,7 @@ export default function SideNav() {
   return (
     <nav
       id="sideNav"
-      className="side-nav fixed right-[34px] top-1/2 -translate-y-1/2 z-[400] flex flex-col items-center gap-0.5 mix-blend-difference"
+      className="side-nav fixed right-[34px] top-1/2 -translate-y-1/2 z-[400] flex flex-col items-center gap-0.5"
       aria-label="Section index"
     >
       {sections.map(([id, num]) => (

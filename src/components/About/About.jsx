@@ -9,7 +9,7 @@ export default function About() {
 
       <div className="about-grid grid gap-[clamp(40px,6vw,100px)] items-start" style={{ gridTemplateColumns: '1.15fr .85fr' }}>
         <figure className="about-portrait sticky top-[120px]">
-          <img src="/about.jpg" alt="Developer workspace with a monitor showing full-stack code, a laptop and headphones" loading="lazy" className="w-full aspect-video object-cover rounded-[20px] border border-paper/12" />
+          <img src="/about.webp" alt="Developer workspace with a monitor showing full-stack code, a laptop and headphones" loading="eager" decoding="async" width="1024" height="576" className="w-full aspect-video object-cover rounded-[20px] border border-paper/12" />
           <figcaption className="flex items-center justify-between mt-4 font-mono text-[11.5px] text-paper/34">
             <span className="flex items-center gap-[7px] text-teal">
               <i className="not-italic w-[6px] h-[6px] rounded-full bg-teal shadow-[0_0_0_3px_rgba(55,214,196,.18)]" />

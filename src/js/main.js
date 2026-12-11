@@ -38,21 +38,32 @@ export function initCursor() {
 
   let mx = window.innerWidth / 2, my = window.innerHeight / 2;
   let rx = mx, ry = my;
-  let rafId;
+  let rafId = 0;
+  let active = false;
 
-  const onMove = (e) => { mx = e.clientX; my = e.clientY; };
-  window.addEventListener('pointermove', onMove);
+  const onMove = (e) => { mx = e.clientX; my = e.clientY; kick(); };
+  window.addEventListener('pointermove', onMove, { passive: true });
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function rafCursor() {
+  // Park the rAF loop once the ring catches up, so an idle page
+  // isn't repainting at 60fps for a cursor that isn't moving.
+  function loop() {
     rx += (mx - rx) * 0.18;
     ry += (my - ry) * 0.18;
     if (dot) dot.style.transform = `translate(${mx}px, ${my}px)`;
     if (ring) ring.style.transform = `translate(${rx}px, ${ry}px)`;
-    rafId = requestAnimationFrame(rafCursor);
+    if (Math.abs(mx - rx) < 0.2 && Math.abs(my - ry) < 0.2) { active = false; return; }
+    rafId = requestAnimationFrame(loop);
   }
-  if (!prefersReduced) rafId = requestAnimationFrame(rafCursor);
+
+  function kick() {
+    if (prefersReduced || active) return;
+    active = true;
+    rafId = requestAnimationFrame(loop);
+  }
+
+  if (!prefersReduced) kick();
 
   const hoverEls = document.querySelectorAll('[data-hover]');
   const handlers = [];
@@ -211,10 +222,12 @@ export function initAnimations() {
   });
 
   // Background Timeline
+  // Animate transform (scaleY), not height — height changes relayout the
+  // whole timeline on every scroll frame.
   const tlProgress = document.querySelector('.timeline-progress');
   if (tlProgress) {
-    gsap.to(tlProgress, {
-      height: '100%',
+    gsap.fromTo(tlProgress, { scaleY: 0 }, {
+      scaleY: 1,
       ease: 'none',
       scrollTrigger: {
         trigger: '#background',
@@ -229,7 +242,6 @@ export function initAnimations() {
     gsap.to(item, {
       opacity: 1,
       y: 0,
-      filter: 'blur(0px)',
       duration: 1,
       ease: 'power3.out',
       scrollTrigger: {
@@ -259,19 +271,34 @@ export function initAnimations() {
   });
 
   // Background Bottom Cards
-  gsap.fromTo(['.edu-card', '.cert-card'], 
-    { opacity: 0, y: 40, filter: 'blur(4px)' }, 
-    { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.edu-card', start: 'top 85%' } }
+  gsap.fromTo(['.edu-card', '.cert-card'],
+    { opacity: 0, y: 40 },
+    { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.edu-card', start: 'top 85%' } }
   );
 
   // Contact
   gsap.fromTo('.contact__title', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: '.contact__title', start: 'top 85%' } });
   gsap.fromTo('.contact-email, .contact-socials', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '#contact', start: 'top 80%' } });
 
+  let refreshTimer = 0;
+  let bodyResizeObserver = null;
+
+  // content-visibility placeholders + reveal animations change real
+  // heights as sections render; re-measure ScrollTrigger when that
+  // happens (and once up front).
+  const scheduleRefresh = () => {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+  };
+  scheduleRefresh();
+  if ('ResizeObserver' in window) {
+    bodyResizeObserver = new ResizeObserver(scheduleRefresh);
+    bodyResizeObserver.observe(document.body);
+  }
+
   // Contact letter repel
   const titleEl = document.getElementById('contactTitle');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let rafId;
   if (titleEl && !prefersReduced && !titleEl.dataset.initialized) {
     titleEl.dataset.initialized = 'true';
     const walk = (node, out) => {
@@ -295,11 +322,21 @@ export function initAnimations() {
     titleEl.appendChild(frag);
     const letters = titleEl.querySelectorAll('.letter');
 
+    // Only run the repel loop while the pointer is actually over the title.
+    // Previously this rAF called getBoundingClientRect() on every letter on
+    // every frame forever — a forced layout at 60fps for the whole page.
     let tmx = -9999, tmy = -9999;
-    titleEl.addEventListener('pointermove', (e) => { tmx = e.clientX; tmy = e.clientY; });
-    titleEl.addEventListener('pointerleave', () => { tmx = -9999; tmy = -9999; });
+    let running = false, needsReset = false, rafId = 0;
 
-    const loop = () => {
+    const frame = () => {
+      if (tmx === -9999) {
+        if (needsReset) {
+          letters.forEach((l) => { l.style.transform = ''; l.style.color = ''; });
+          needsReset = false;
+        }
+        running = false;
+        return;
+      }
       letters.forEach((l) => {
         const r = l.getBoundingClientRect();
         const dx = (r.left + r.width / 2) - tmx, dy = (r.top + r.height / 2) - tmy;
@@ -312,13 +349,22 @@ export function initAnimations() {
           l.style.color = '#37D6C4';
         } else { l.style.transform = ''; l.style.color = ''; }
       });
-      rafId = requestAnimationFrame(loop);
+      rafId = requestAnimationFrame(frame);
     };
-    rafId = requestAnimationFrame(loop);
+
+    const kick = () => {
+      if (running || prefersReduced) return;
+      running = true;
+      rafId = requestAnimationFrame(frame);
+    };
+
+    titleEl.addEventListener('pointermove', (e) => { tmx = e.clientX; tmy = e.clientY; kick(); });
+    titleEl.addEventListener('pointerleave', () => { tmx = -9999; tmy = -9999; needsReset = true; kick(); });
   }
 
   return () => {
     ScrollTrigger.getAll().forEach(st => st.kill());
-    if (rafId) cancelAnimationFrame(rafId);
+    if (bodyResizeObserver) bodyResizeObserver.disconnect();
+    if (refreshTimer) clearTimeout(refreshTimer);
   };
 }

@@ -21,6 +21,15 @@
   --font-mono:    'JetBrains Mono', ui-monospace, monospace;
 }
 
+/* ── Render-skipping for off-screen sections ───────────
+   Lets the browser skip style/layout/paint for sections that
+   aren't in view. Intrinsic sizes match measured heights so
+   scrollbar + ScrollTrigger positions stay stable. */
+#about     { content-visibility: auto; contain-intrinsic-size: auto 1147px; }
+#work      { content-visibility: auto; contain-intrinsic-size: auto 1876px; }
+#background { content-visibility: auto; contain-intrinsic-size: auto 3936px; }
+#contact   { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+
 /* ── Layout token (used in Tailwind arbitrary values) ── */
 :root {
   --edge: clamp(24px, 6vw, 80px);
@@ -44,9 +53,11 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 @media (hover: none) { body, button, a { cursor: auto; } .cursor { display: none !important; } }
 
 /* ── Grain (long SVG data-URL — stays in CSS) ────────── */
+/* No mix-blend-mode: a full-viewport blended layer forces a
+   repaint of the whole page on every scroll frame. */
 .grain {
   position: fixed; inset: 0; pointer-events: none; z-index: 9990;
-  opacity: .045; mix-blend-mode: overlay;
+  opacity: .03;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -77,10 +88,11 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 
 /* ── Nav JS states ───────────────────────────────────── */
 .nav { transform: scale(1); transform-origin: top center; }
-.nav.is-scrolled { 
-  background: rgba(10,13,16,.85); 
-  backdrop-filter: blur(16px); 
-  border-color: rgba(55,214,196,.2); 
+/* Solid background instead of backdrop-filter: blurring the page
+   behind a fixed bar re-samples everything on every scroll frame. */
+.nav.is-scrolled {
+  background: rgba(10,13,16,.94);
+  border-color: rgba(55,214,196,.2);
   transform: scale(0.95);
   box-shadow: 0 12px 40px rgba(55,214,196,.08);
 }
@@ -113,9 +125,6 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 /* ── Keyframe animations ─────────────────────────────── */
 @keyframes scrollLine { 0% { transform: translateY(-100%); } 100% { transform: translateY(160%); } }
 @keyframes marquee    { from { transform: translateX(0);    } to   { transform: translateX(-50%); } }
-@keyframes shineSweep { 0% { left: -100%; } 100% { left: 200%; } }
-
-.shine-sweep { animation: shineSweep 4s ease-in-out infinite; }
 
 /* Marquee nth-child teal dots */
 .marquee-track span:nth-child(odd) { color: #37D6C4; }
@@ -127,10 +136,10 @@ button { font-family: inherit; background: none; border: none; color: inherit; c
 /* ── JS-injected word/letter spans ──────────────────── */
 .about__text .word        { color: rgba(243,241,234,.34); display: inline-block; }
 .about__text .word.is-lit { color: #F3F1EA; }
-.contact__title .letter   { display: inline-block; transition: transform .25s var(--ease), color .25s; will-change: transform; }
+.contact__title .letter   { display: inline-block; transition: transform .25s var(--ease), color .25s; }
 
 /* ── Work row: parent hover → child ─────────────────── */
-.work-row:hover .work-img  { transform: scale(1.03);  filter: grayscale(0) brightness(1) !important; }
+.work-row:hover .work-img  { transform: scale(1.03);  filter: brightness(1.06); }
 .work-row:hover .work-link { color: #37D6C4; border-color: #37D6C4; }
 
 /* ── Preloader done ─────────────────────────────────── */
