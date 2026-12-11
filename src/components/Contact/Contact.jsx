@@ -98,7 +98,7 @@ export default function Contact() {
       {/* Available pill */}
       <div className="relative z-[1] inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-white/10 bg-[#0e1114] mb-20 hover:border-teal/30 hover:bg-[#12161a] transition-all duration-300">
         <span className="w-1.5 h-1.5 rounded-full bg-teal shadow-[0_0_8px_rgba(55,214,196,0.6)]"></span>
-        <span className="font-body text-[13px] font-[500] text-paper/80">Available for opportunities</span>
+        <span className="font-body text-[13px] font-[500] text-paper/80">Open to SDE / full-stack internships</span>
       </div>
 
       {/* Footer */}

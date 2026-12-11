@@ -43,7 +43,7 @@ export default function Work() {
       <div className="idx-head flex items-center gap-5 mb-[clamp(56px,8vw,110px)]">
         <span className="idx-num font-mono text-[13px] text-teal tracking-[.06em] shrink-0">02</span>
         <span className="idx-rule flex-1 h-px bg-paper/12 max-w-[90px]" />
-        <span className="idx-label font-mono text-[12.5px] tracking-[.14em] uppercase text-paper/62 shrink-0">Selected Work</span>
+        <h2 className="idx-label font-mono text-[12.5px] tracking-[.14em] uppercase text-paper/62 shrink-0">Selected Work</h2>
       </div>
 
       <div className="flex flex-col gap-[clamp(70px,10vw,140px)]">
@@ -92,6 +92,17 @@ export default function Work() {
             </div>
           </article>
         ))}
+      </div>
+
+      <div className="mt-[clamp(50px,7vw,90px)] flex justify-center">
+        <a
+          href="https://github.com/nishantsahu258-afk?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 font-mono text-[12.5px] text-paper/60 pb-1 border-b border-paper/12 hover:text-teal hover:border-teal transition-colors"
+        >
+          More builds on GitHub <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );

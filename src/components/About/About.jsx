@@ -9,7 +9,7 @@ export default function About() {
 
       <div className="about-grid grid gap-[clamp(40px,6vw,100px)] items-start" style={{ gridTemplateColumns: '1.15fr .85fr' }}>
         <figure className="about-portrait sticky top-[120px]">
-          <img src="/about.jpg" alt="Nishant Sahu — Full Stack Software Developer" loading="lazy" className="w-full aspect-video object-cover rounded-[20px] border border-paper/12" />
+          <img src="/about.jpg" alt="Developer workspace with a monitor showing full-stack code, a laptop and headphones" loading="lazy" className="w-full aspect-video object-cover rounded-[20px] border border-paper/12" />
           <figcaption className="flex items-center justify-between mt-4 font-mono text-[11.5px] text-paper/34">
             <span className="flex items-center gap-[7px] text-teal">
               <i className="not-italic w-[6px] h-[6px] rounded-full bg-teal shadow-[0_0_0_3px_rgba(55,214,196,.18)]" />
@@ -20,7 +20,7 @@ export default function About() {
         </figure>
 
         <div>
-          <p className="about__intro mb-9">
+          <h2 className="about__intro mb-9">
             <span className="line-mask">
               <span className="line-inner font-display font-[460] leading-[1.18] tracking-[-0.01em] text-paper" style={{ fontSize: 'clamp(36px,4.5vw,56px)' }}>
                 I build <span className="text-teal">useful products</span>
@@ -31,7 +31,7 @@ export default function About() {
                 from UI to APIs.
               </span>
             </span>
-          </p>
+          </h2>
 
           <p id="aboutText" className="about__text leading-[1.7] max-w-[56ch] text-paper/62" style={{ fontSize: 'clamp(16px,1.3vw,18px)' }}>
             I’m a Computer Applications (BCA) student at Shri Shankaracharya Professional University who learns by building. I work across React interfaces, Node.js/Express APIs, and MongoDB, with hands-on projects including an API testing workstation, an AI chat application, and an e-commerce experience. I care about clean components, thoughtful UX, secure auth flows, and reliable data flow — and I ship with tests, not just screenshots.

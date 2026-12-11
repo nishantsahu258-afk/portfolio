@@ -96,30 +96,31 @@ export default function Hero({ gsapReady }) {
           <span className="idx-label font-mono text-[12.5px] tracking-[.14em] uppercase text-paper/62 shrink-0">Hero</span>
         </div>
         <p className="shrink-0 text-right whitespace-nowrap">
-          Open to opportunities<br className="sm:hidden" /> <span className="hidden sm:inline">·</span> IN <span ref={timeRef} id="localTime">--:--</span>
+          Open to internships<br className="sm:hidden" /> <span className="hidden sm:inline">·</span> IN <span ref={timeRef} id="localTime">--:--</span>
         </p>
       </div>
 
       <div className="hero-title relative z-[2] w-full flex-1 flex items-center justify-center">
         <h1 className="relative text-center px-[var(--edge)] font-display font-[520] leading-[.92] tracking-[-0.02em] w-full text-[clamp(46px,14.5vw,210px)] md:text-[clamp(64px,15vw,210px)]">
-          <div className="invisible pointer-events-none flex flex-col items-center w-full font-['Oswald'] uppercase text-[.82em]">
+          <span className="sr-only">Nishant Sahu — Full Stack Developer</span>
+          <span aria-hidden="true" className="invisible pointer-events-none flex flex-col items-center w-full font-['Oswald'] uppercase text-[.82em]">
             <span className="hero__title-line block">Full Stack</span>
             <span className="hero__title-line block">Developer</span>
-          </div>
-          <div ref={titleContainerRef} className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          </span>
+          <span aria-hidden="true" ref={titleContainerRef} className="absolute inset-0 flex items-center justify-center pointer-events-none">
             {TITLES.map((title, i) => (
-              <div key={i} className={`absolute flex flex-col items-center w-full ${title.className}`}>
+              <span key={i} className={`absolute flex flex-col items-center w-full ${title.className}`}>
                 <span className="hero__title-line block text-paper">{title.lines[0]}</span>
                 <span className="hero__title-line hero-outline block">{title.lines[1]}</span>
-              </div>
+              </span>
             ))}
-          </div>
+          </span>
         </h1>
       </div>
 
       <div className="hero-rows relative z-[2] flex items-end justify-between px-[var(--edge)] pb-[80px] sm:pb-[46px] font-mono text-[11px] sm:text-[12.5px] text-paper/62 gap-4">
         <p className="max-w-[280px] sm:max-w-[390px] font-body text-[13px] sm:text-[14.5px] text-paper/62 leading-[1.55]">
-          Building thoughtful web experiences with React, Node.js, Express, and MongoDB — from polished interfaces to API-powered applications.
+          Building production-style apps with React, Next.js, TypeScript and Node.js — from polished interfaces to secured, tested APIs.
         </p>
         <div className="flex flex-col items-center gap-[10px] uppercase tracking-[.14em] text-paper/62 shrink-0" data-hover>
           <span>Scroll</span>

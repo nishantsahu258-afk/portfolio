@@ -1,4 +1,4 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-# Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://portfolio-nishant-sahu1.vercel.app/sitemap.xml

@@ -1,7 +1,8 @@
 const skills = [
-  'HTML', '·', 'CSS', '·', 'JavaScript', '·', 'React', '·', 'Tailwind CSS', '·',
-  'Node.js', '·', 'Express.js', '·', 'MongoDB', '·', 'REST APIs', '·', 'Context API', '·',
-  'Local Storage', '·', 'Git', '·', 'GitHub', '·', 'npm', '·', 'Vite', '·', 'Vercel', '·', 'Gemini API', '·',
+  'TypeScript', '·', 'React', '·', 'Next.js', '·', 'Node.js', '·', 'Express.js', '·',
+  'MongoDB', '·', 'REST APIs', '·', 'JWT Auth', '·', 'Server-Sent Events', '·',
+  'Tailwind CSS', '·', 'JavaScript', '·', 'HTML', '·', 'CSS', '·',
+  'Git', '·', 'Vercel', '·', 'Render', '·', 'Postman', '·', 'Gemini API', '·',
 ];
 
 export default function Marquee() {

@@ -1,8 +1,8 @@
 const stats = [
   { icon: '</>', label: 'Projects Built', target: 3, prefix: '' },
-  { icon: '⚡', label: 'Technologies Learned', target: 13, prefix: '+' },
+  { icon: '⚡', label: 'Technologies Used', target: 20, prefix: '+' },
   { icon: '🎖', label: 'Oracle Certification', target: 1, prefix: '' },
-  { icon: '📅', label: 'Frontend Journey', target: null, prefix: '' },
+  { icon: '📅', label: 'Building Since', target: null, prefix: '' },
 ];
 
 const timeline = [
@@ -222,7 +222,7 @@ export default function Background() {
           </div>
 
           <p className="font-body text-[14px] text-paper/50 leading-[1.6] mt-auto border-t border-white/5 pt-6 group-hover:text-paper/70 transition-colors">
-            Pursuing a Bachelor's Degree in Computer Applications while actively building real-world frontend applications, exploring modern web technologies, and developing practical problem-solving skills through project-based learning.
+            Pursuing a BCA while building full-stack applications in production-style setups — auth, APIs, real-time features and tests included — and growing through project-based learning.
           </p>
         </div>
 
